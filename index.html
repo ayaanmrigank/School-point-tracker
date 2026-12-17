@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchoolPoint - 2D Doodle Classroom Point Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Schoolbell&family=Kalam:wght@700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <script>
+    // Immediate router: separate pages for separate roles
+    (function routeSession() {
+      try {
+        let session = sessionStorage.getItem('schoolpoint_session');
+        if (!session) {
+          session = localStorage.getItem('schoolpoint_current_session');
+        }
+        if (session) {
+          const parsed = JSON.parse(session);
+          if (parsed && parsed.role === 'teacher') {
+            window.location.replace('teacher.html');
+            return;
+          } else if (parsed && parsed.role === 'student') {
+            window.location.replace('student.html');
+            return;
+          }
+        }
+        // If not logged in, send to login.html
+        window.location.replace('login.html');
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+</head>
+<body class="login-page">
+
+  <!-- TOP COLORFUL HAND-DRAWN STRIPES -->
+  <div class="doodle-stripes-banner" style="position: absolute; top: 0; left: 0;"></div>
+
+  <div class="login-container" style="max-width: 580px; text-align: center; margin: 40px auto; position: relative; z-index: 10;">
+
+    <!-- QUICK DRAW RIBBON BANNER -->
+    <div class="quickdraw-banner">
+      <div class="ribbon-tail-left"></div>
+      <div class="ribbon-content">
+        <span>SCHOOLPOINT!</span>
+      </div>
+      <div class="ribbon-tail-right"></div>
+    </div>
+
+    <div class="doodle-card" style="margin-top: 20px; text-align: center;">
+      <div class="doodle-tape"></div>
+      <h2 style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 900; margin-bottom: 8px;">
+        Redirecting to Your Portal...
+      </h2>
+      <p style="font-size: 1.15rem; color: #444; margin-bottom: 24px;">
+        SchoolPoint has dedicated, separate pages for each role:
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <a href="login.html" class="doodle-btn btn-yellow" style="text-decoration: none; font-size: 1.25rem;">
+          <span>✏️ Go to Sign In Page</span>
+          <svg class="pencil-sketch-circle" viewBox="0 0 260 60" preserveAspectRatio="none"><path d="M 10,30 C 10,8 65,5 130,5 C 195,5 250,8 250,30 C 250,52 195,55 130,55 C 65,55 10,52 10,30 Z"/></svg>
+        </a>
+
+        <a href="teacher.html" class="doodle-btn btn-purple" style="text-decoration: none; font-size: 1.25rem;">
+          <span>👩‍🏫 Teacher Portal (Dedicated Page)</span>
+          <svg class="pencil-sketch-circle" viewBox="0 0 260 60" preserveAspectRatio="none"><path d="M 10,30 C 10,8 65,5 130,5 C 195,5 250,8 250,30 C 250,52 195,55 130,55 C 65,55 10,52 10,30 Z"/></svg>
+        </a>
+
+        <a href="student.html" class="doodle-btn btn-pink" style="text-decoration: none; font-size: 1.25rem;">
+          <span>🎓 Student Portal (Dedicated Page)</span>
+          <svg class="pencil-sketch-circle" viewBox="0 0 260 60" preserveAspectRatio="none"><path d="M 10,30 C 10,8 65,5 130,5 C 195,5 250,8 250,30 C 250,52 195,55 130,55 C 65,55 10,52 10,30 Z"/></svg>
+        </a>
+
+        <a href="pass.html" class="doodle-btn btn-mint" style="text-decoration: none; font-size: 1.1rem;">
+          <span>🎟️ View Digital Snack Pass ($1 Rule)</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

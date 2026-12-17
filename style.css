@@ -1,0 +1,923 @@
+/* ==========================================================================
+   SchoolPoint - 2D Hand-Drawn Doodle & Quick Draw Style
+   - Inspired by Google Quick Draw & 4th grader hand-drawn sketch aesthetic
+   - NO blurred shadows: 100% 2D with bold hand-drawn ink outlines (3px solid #000)
+   - Wobbly hand-drawn borders & comic cutouts
+   - Hand-drawn stripes & notebook paper lines
+   - Custom pencil cursor
+   - Imperfect pencil circling animation on hover
+   - Colorful palette: Electric Purple (#793df8), Sky Blue (#00c7f2), 
+     Hot Pink (#ff2a85), Crayon Yellow (#ffd000), Mint Green (#2dd4bf)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Schoolbell&family=Kalam:wght@700&family=Comic+Neue:wght@700&display=swap');
+
+:root {
+  --color-black: #000000;
+  --color-ink: #111111;
+  --color-white: #ffffff;
+  --color-paper: #fffef7;
+  --color-paper-alt: #fefae0;
+
+  /* Vibrant Crayon & Marker Palette */
+  --color-purple: #793df8;
+  --color-purple-light: #e9ddff;
+  --color-cyan: #00c7f2;
+  --color-cyan-light: #e0f8ff;
+  --color-pink: #ff2a85;
+  --color-pink-light: #ffe0ee;
+  --color-yellow: #ffd000;
+  --color-yellow-light: #fff8cc;
+  --color-mint: #2dd4bf;
+  --color-mint-light: #d1fae5;
+  --color-red: #ef4444;
+  --color-red-light: #fee2e2;
+
+  --font-doodle: 'Patrick Hand', 'Schoolbell', 'Comic Neue', cursive, sans-serif;
+  --font-heading: 'Kalam', 'Patrick Hand', 'Comic Neue', cursive, sans-serif;
+
+  /* Wobbly hand-drawn border shapes */
+  --wobble-border-1: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --wobble-border-2: 20px 255px 20px 225px / 255px 20px 225px 20px;
+  --wobble-border-btn: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  --wobble-border-pill: 9999px;
+
+  /* Flat 2D comic offset lines (NO blur) */
+  --border-thick: 3px solid #000000;
+  --border-med: 2.5px solid #000000;
+  --border-thin: 2px solid #000000;
+  --flat-shadow: 4px 4px 0px #000000;
+  --flat-shadow-lg: 6px 6px 0px #000000;
+  --flat-shadow-sm: 2px 2px 0px #000000;
+}
+
+/* Base & Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* CUSTOM 2D PENCIL CURSOR */
+html, body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 30 L8 28 L28 8 L24 4 L4 24 Z' fill='%23ffd000' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M2 30 L5 25 L7 27 Z' fill='%23fed7aa' stroke='%23000000' stroke-width='1.5'/%3E%3Cpolygon points='2,30 4,28 3,29' fill='%23000000'/%3E%3Cpath d='M24 4 L28 8 L30 6 L26 2 Z' fill='%23ff2a85' stroke='%23000000' stroke-width='2.5'/%3E%3Cline x1='6' y1='22' x2='26' y2='6' stroke='%23e6b800' stroke-width='1.5'/%3E%3C/svg%3E") 2 30, auto;
+}
+
+button, a, input, select, .clickable, .role-tab, .role-toggle-btn {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 30 L8 28 L28 8 L24 4 L4 24 Z' fill='%23ff2a85' stroke='%23000000' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M2 30 L5 25 L7 27 Z' fill='%23fed7aa' stroke='%23000000' stroke-width='1.5'/%3E%3Cpolygon points='2,30 4,28 3,29' fill='%23000000'/%3E%3Cpath d='M24 4 L28 8 L30 6 L26 2 Z' fill='%2300c7f2' stroke='%23000000' stroke-width='2.5'/%3E%3C/svg%3E") 2 30, pointer;
+}
+
+body {
+  font-family: var(--font-doodle);
+  background-color: #f7f9fa;
+  /* Playful hand-drawn notebook grid & doodle paper background */
+  background-image: 
+    radial-gradient(#d1d5db 1.2px, transparent 1.2px),
+    linear-gradient(to right, rgba(239, 68, 68, 0.15) 1px, transparent 1px);
+  background-size: 24px 24px, 100% 100%;
+  color: var(--color-ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.45;
+  font-size: 1.15rem;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   STRIPES & HAND-DRAWN PATTERNS
+   ========================================================================== */
+/* Hand-drawn bold diagonal stripes bar */
+.doodle-stripes-banner {
+  height: 16px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-yellow),
+    var(--color-yellow) 14px,
+    #000000 14px,
+    #000000 17px,
+    var(--color-pink) 17px,
+    var(--color-pink) 31px,
+    #000000 31px,
+    #000000 34px,
+    var(--color-cyan) 34px,
+    var(--color-cyan) 48px,
+    #000000 48px,
+    #000000 51px
+  );
+  border-bottom: 3px solid #000000;
+  width: 100%;
+}
+
+.doodle-stripes-slim {
+  height: 10px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-purple),
+    var(--color-purple) 10px,
+    #000 10px,
+    #000 12px,
+    var(--color-yellow) 12px,
+    var(--color-yellow) 22px,
+    #000 22px,
+    #000 24px
+  );
+  border-top: 2.5px solid #000;
+  border-bottom: 2.5px solid #000;
+}
+
+/* ==========================================================================
+   HAND-DRAWN RIBBON BANNER (LIKE "QUICK, DRAW!" PHOTO)
+   ========================================================================== */
+.quickdraw-banner {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto 24px auto;
+  text-align: center;
+}
+
+.ribbon-content {
+  background: var(--color-white);
+  border: 3.5px solid #000000;
+  padding: 10px 48px;
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #000000;
+  border-radius: var(--wobble-border-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--flat-shadow);
+  transform: rotate(-1.5deg);
+}
+
+/* Hand-drawn ribbon tails */
+.ribbon-tail-left, .ribbon-tail-right {
+  position: absolute;
+  top: 12px;
+  width: 38px;
+  height: 38px;
+  background: var(--color-yellow);
+  border: 3px solid #000000;
+  z-index: 1;
+}
+
+.ribbon-tail-left {
+  left: -24px;
+  transform: rotate(-15deg);
+  clip-path: polygon(100% 0, 0 0, 35% 50%, 0 100%, 100% 100%);
+}
+
+.ribbon-tail-right {
+  right: -24px;
+  transform: rotate(15deg);
+  clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+}
+
+/* ==========================================================================
+   TOP BAR (2D DOODLE STYLE)
+   ========================================================================== */
+.app-header {
+  background: var(--color-white);
+  border-bottom: 3.5px solid #000000;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--color-yellow);
+  border: 3px solid #000000;
+  border-radius: var(--wobble-border-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: var(--flat-shadow-sm);
+  transform: rotate(-3deg);
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #000000;
+  letter-spacing: 0.02em;
+}
+
+.user-badge-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-yellow-light);
+  border: 2.5px solid #000000;
+  padding: 6px 16px;
+  border-radius: var(--wobble-border-1);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 800;
+  box-shadow: var(--flat-shadow-sm);
+}
+
+/* ==========================================================================
+   IMPERFECT PENCIL CIRCLING ANIMATION ON BUTTON HOVER
+   ========================================================================== */
+/* The doodle button container */
+.doodle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  border: 3px solid #000000;
+  border-radius: var(--wobble-border-btn);
+  background: var(--color-white);
+  color: #000000;
+  box-shadow: var(--flat-shadow);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  overflow: visible;
+  user-select: none;
+}
+
+.doodle-btn:hover {
+  transform: translate(-2px, -2px) rotate(-1deg);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.doodle-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+/* SVG pencil circle overlay */
+.pencil-sketch-circle {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  right: -12px;
+  bottom: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  pointer-events: none;
+  z-index: 10;
+  overflow: visible;
+}
+
+.pencil-sketch-circle path {
+  stroke: #000000;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Red pencil looping circle variation for danger buttons */
+.pencil-sketch-circle.sketch-red path {
+  stroke: #ef4444;
+}
+/* Purple pencil loop */
+.pencil-sketch-circle.sketch-purple path {
+  stroke: var(--color-purple);
+}
+
+/* DRAW ON HOVER! */
+.doodle-btn:hover .pencil-sketch-circle path {
+  stroke-dashoffset: 0;
+}
+
+/* Button color styles */
+.btn-yellow {
+  background: var(--color-yellow);
+}
+.btn-yellow:hover {
+  background: #ffe033;
+}
+
+.btn-pink {
+  background: var(--color-pink);
+  color: #ffffff;
+}
+.btn-pink:hover {
+  background: #ff4d9a;
+}
+
+.btn-purple {
+  background: var(--color-purple);
+  color: #ffffff;
+}
+.btn-purple:hover {
+  background: #8e5bf9;
+}
+
+.btn-cyan {
+  background: var(--color-cyan);
+}
+.btn-cyan:hover {
+  background: #38d6fa;
+}
+
+.btn-mint {
+  background: var(--color-mint);
+}
+.btn-mint:hover {
+  background: #4de0cc;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ==========================================================================
+   2D HAND-DRAWN CARDS & SKETCH CONTAINERS (NO BLUR SHADOWS)
+   ========================================================================== */
+.doodle-card {
+  background: var(--color-white);
+  border: 3.5px solid #000000;
+  border-radius: var(--wobble-border-1);
+  padding: 26px;
+  box-shadow: var(--flat-shadow-lg);
+  position: relative;
+  margin-bottom: 24px;
+}
+
+/* Pushpin / tape doodle decoration at top of cards */
+.doodle-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(255, 208, 0, 0.85);
+  border: 2px solid #000000;
+  width: 90px;
+  height: 22px;
+  border-radius: 4px;
+  z-index: 5;
+}
+
+.doodle-pin {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  width: 20px;
+  height: 20px;
+  background: var(--color-pink);
+  border: 2px solid #000000;
+  border-radius: 50%;
+  box-shadow: var(--flat-shadow-sm);
+  z-index: 5;
+}
+
+/* ==========================================================================
+   FLOATING SCHOOL DOODLES (QUICK DRAW STYLE ILLUSTRATIONS)
+   ========================================================================== */
+.doodle-item {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.doodle-item:hover {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* Hand-drawn badge pills */
+.doodle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border: 2.5px solid #000000;
+  border-radius: var(--wobble-border-pill);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  background: var(--color-yellow);
+  box-shadow: var(--flat-shadow-sm);
+}
+
+.pill-purple { background: var(--color-purple-light); }
+.pill-pink { background: var(--color-pink-light); color: var(--color-pink); }
+.pill-cyan { background: var(--color-cyan-light); }
+.pill-mint { background: var(--color-mint-light); color: #065f46; }
+
+/* Grade Badges */
+.grade-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2.5px solid #000000;
+  border-radius: var(--wobble-border-pill);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.grade-6 { background: var(--color-cyan-light); color: #0284c7; }
+.grade-7 { background: var(--color-yellow-light); color: #b45309; }
+.grade-8 { background: var(--color-purple-light); color: #6b21a8; }
+
+/* ==========================================================================
+   SEPARATE LOGIN PAGE (2D HAND-DRAWN)
+   ========================================================================== */
+body.login-page {
+  background-color: var(--color-cyan-light);
+  background-image: 
+    radial-gradient(#000000 1.5px, transparent 1.5px),
+    linear-gradient(to right, rgba(239, 68, 68, 0.25) 2px, transparent 2px);
+  background-size: 26px 26px, 100% 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  position: relative;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 10;
+}
+
+.login-box-2d {
+  background: var(--color-white);
+  border: 4px solid #000000;
+  border-radius: var(--wobble-border-1);
+  padding: 34px 28px;
+  box-shadow: 8px 8px 0px #000000;
+  position: relative;
+}
+
+/* Role Toggle: Only Teacher & Student */
+.role-toggle-group-2d {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: var(--color-paper-alt);
+  border: 3px solid #000000;
+  padding: 6px;
+  border-radius: var(--wobble-border-btn);
+  margin-bottom: 26px;
+}
+
+.role-toggle-btn-2d {
+  background: transparent;
+  border: 2.5px solid transparent;
+  padding: 10px 14px;
+  border-radius: var(--wobble-border-pill);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #555555;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.role-toggle-btn-2d.active {
+  background: var(--color-purple);
+  color: #ffffff;
+  border-color: #000000;
+  box-shadow: var(--flat-shadow-sm);
+}
+
+.role-toggle-btn-2d.active.student-active {
+  background: var(--color-pink);
+}
+
+/* Inputs */
+.field-group {
+  margin-bottom: 18px;
+}
+
+.field-label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 4px;
+}
+
+.field-input-2d {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-doodle);
+  font-size: 1.25rem;
+  font-weight: 700;
+  border: 3px solid #000000;
+  border-radius: var(--wobble-border-btn);
+  background: #ffffff;
+  color: #000000;
+  outline: none;
+  box-shadow: 2px 2px 0px #000000;
+  transition: all 0.15s ease;
+}
+
+.field-input-2d:focus {
+  border-color: var(--color-purple);
+  box-shadow: 4px 4px 0px #000000;
+  transform: rotate(-0.5deg);
+}
+
+/* ==========================================================================
+   TEACHER & STUDENT DASHBOARDS (2D HAND-DRAWN)
+   ========================================================================== */
+.dashboard-container {
+  max-width: 1280px;
+  margin: 24px auto 60px auto;
+  padding: 0 20px;
+}
+
+.dashboard-header-card {
+  background: var(--color-yellow-light);
+  border: 3.5px solid #000000;
+  border-radius: var(--wobble-border-1);
+  padding: 24px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--flat-shadow-lg);
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.dash-welcome h2 {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #000000;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.dash-welcome .subtitle {
+  font-size: 1.15rem;
+  color: #333333;
+}
+
+/* Grade Filter Tabs Bar */
+.grade-tabs-bar {
+  margin-bottom: 24px;
+}
+
+.grade-tabs-2d {
+  display: inline-flex;
+  background: var(--color-white);
+  border: 3px solid #000000;
+  padding: 6px;
+  border-radius: var(--wobble-border-btn);
+  gap: 8px;
+  box-shadow: var(--flat-shadow);
+}
+
+.grade-tab-2d {
+  background: transparent;
+  border: 2px solid transparent;
+  padding: 8px 18px;
+  border-radius: var(--wobble-border-pill);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #333333;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.grade-tab-2d.active {
+  background: var(--color-yellow);
+  border-color: #000000;
+  box-shadow: var(--flat-shadow-sm);
+  color: #000000;
+}
+
+/* Classes Grid */
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 22px;
+}
+
+.class-card-2d {
+  background: var(--color-white);
+  border: 3.5px solid #000000;
+  border-radius: var(--wobble-border-1);
+  padding: 22px;
+  box-shadow: var(--flat-shadow);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.15s ease;
+}
+
+.class-card-2d:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  box-shadow: var(--flat-shadow-lg);
+}
+
+.class-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.class-title-2d {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #000000;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.class-desc-2d {
+  font-size: 1.05rem;
+  color: #555555;
+  margin-bottom: 16px;
+}
+
+.class-meta-box {
+  background: var(--color-paper-alt);
+  border: 2px dashed #000000;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 18px;
+}
+
+.meta-stat-2d {
+  text-align: center;
+}
+
+.meta-num-2d {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.meta-label-2d {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+/* ==========================================================================
+   CLASS ROSTER VIEW (WITH CODE REGENERATION & TEACHER REMOVE)
+   ========================================================================== */
+.roster-header-2d {
+  background: var(--color-cyan-light);
+  border: 3.5px solid #000000;
+  border-radius: var(--wobble-border-1);
+  padding: 24px;
+  box-shadow: var(--flat-shadow-lg);
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btn-back-2d {
+  background: var(--color-white);
+  border: 2.5px solid #000000;
+  border-radius: var(--wobble-border-pill);
+  padding: 4px 14px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: var(--flat-shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.code-share-box-2d {
+  background: var(--color-yellow-light);
+  border: 3px dashed #000000;
+  border-radius: var(--wobble-border-1);
+  padding: 12px 18px;
+}
+
+.code-val-2d {
+  font-family: monospace;
+  font-size: 1.35rem;
+  font-weight: 900;
+  background: var(--color-white);
+  border: 2px solid #000000;
+  padding: 4px 12px;
+  border-radius: 8px;
+  letter-spacing: 0.08em;
+}
+
+/* 2D Table */
+.students-table-2d {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.students-table-2d th {
+  padding: 12px 14px;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  border-bottom: 3px solid #000000;
+}
+
+.students-table-2d td {
+  padding: 14px;
+  border-bottom: 2px dashed #cccccc;
+  vertical-align: middle;
+}
+
+.students-table-2d tr:hover td {
+  background: var(--color-yellow-light);
+}
+
+.btn-ctrl-2d {
+  width: 38px;
+  height: 38px;
+  border: 2.5px solid #000000;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--flat-shadow-sm);
+  cursor: pointer;
+}
+
+.btn-ctrl-2d:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   STUDENT HERO & SNACK PASS STORE (2D DOODLE)
+   ========================================================================== */
+.student-hero-2d {
+  background: var(--color-cyan-light);
+  border: 3.5px solid #000000;
+  border-radius: var(--wobble-border-1);
+  padding: 26px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--flat-shadow-lg);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.hero-balance-box-2d {
+  background: var(--color-yellow);
+  border: 3.5px solid #000000;
+  border-radius: var(--wobble-border-1);
+  padding: 18px 32px;
+  text-align: center;
+  box-shadow: var(--flat-shadow);
+  transform: rotate(1deg);
+}
+
+.balance-big-2d {
+  font-family: var(--font-heading);
+  font-size: 3.8rem;
+  font-weight: 900;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* SNACK PASS STORE CARD */
+.snack-store-card-2d {
+  background: var(--color-pink-light);
+  border: 3.5px solid #000000;
+  border-radius: var(--wobble-border-1);
+  padding: 28px;
+  box-shadow: var(--flat-shadow-lg);
+  margin-bottom: 26px;
+  position: relative;
+}
+
+.snack-pass-mockup-2d {
+  background: var(--color-yellow-light);
+  border: 3px dashed #000000;
+  border-radius: var(--wobble-border-btn);
+  padding: 22px;
+  box-shadow: var(--flat-shadow);
+  transform: rotate(-1deg);
+}
+
+.rule-highlight-2d {
+  background: var(--color-yellow);
+  border: 2.5px solid #000000;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 900;
+  margin: 10px 0;
+}
+
+/* Modals (2D Flat Dialogs) */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-box-2d {
+  background: var(--color-white);
+  border: 4px solid #000000;
+  border-radius: var(--wobble-border-1);
+  max-width: 500px;
+  width: 100%;
+  padding: 30px;
+  box-shadow: 8px 8px 0px #000000;
+  position: relative;
+}
+
+/* Toasts */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast-2d {
+  background: var(--color-yellow);
+  border: 3px solid #000000;
+  padding: 12px 20px;
+  border-radius: var(--wobble-border-btn);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 900;
+  box-shadow: var(--flat-shadow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

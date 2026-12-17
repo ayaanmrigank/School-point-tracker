@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - SchoolPoint (Quick Draw Style)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Schoolbell&family=Kalam:wght@700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* Hand-drawn school doodles positioned around the login container */
+    .doodle-school-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .doodle-apple {
+      position: absolute;
+      top: 12%;
+      left: 10%;
+      width: 65px;
+      height: 65px;
+      transform: rotate(-10deg);
+    }
+
+    .doodle-pencil {
+      position: absolute;
+      bottom: 15%;
+      left: 8%;
+      width: 75px;
+      height: 75px;
+      transform: rotate(45deg);
+    }
+
+    .doodle-ruler {
+      position: absolute;
+      top: 15%;
+      right: 8%;
+      width: 90px;
+      height: 40px;
+      transform: rotate(20deg);
+    }
+
+    .doodle-thumbtack {
+      position: absolute;
+      bottom: 20%;
+      right: 12%;
+      width: 50px;
+      height: 50px;
+      transform: rotate(-15deg);
+    }
+
+    .doodle-star-1 {
+      position: absolute;
+      top: 28%;
+      left: 20%;
+      width: 35px;
+      height: 35px;
+      animation: floatStar 3s ease-in-out infinite alternate;
+    }
+
+    .doodle-star-2 {
+      position: absolute;
+      bottom: 12%;
+      right: 22%;
+      width: 40px;
+      height: 40px;
+      animation: floatStar 2.5s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatStar {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-8px) rotate(15deg); }
+    }
+  </style>
+</head>
+<body class="login-page">
+
+  <!-- TOP COLORFUL HAND-DRAWN STRIPES BANNER -->
+  <div class="doodle-stripes-banner" style="position: absolute; top: 0; left: 0;"></div>
+
+  <!-- FLOATING 2D SCHOOL DOODLES (QUICK DRAW STYLE) -->
+  <div class="doodle-school-bg">
+    <!-- Apple Doodle -->
+    <svg class="doodle-apple" viewBox="0 0 100 100">
+      <path d="M 50,25 C 45,15 35,10 30,12" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M 50,22 C 55,14 68,14 72,18 C 65,26 55,24 50,22 Z" fill="#2dd4bf" stroke="#000" stroke-width="2.5"/>
+      <path d="M 50,30 C 35,22 15,30 18,58 C 20,80 42,88 50,88 C 58,88 80,80 82,58 C 85,30 65,22 50,30 Z" fill="#ff2a85" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M 28,42 Q 25,50 30,60" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Pencil Doodle -->
+    <svg class="doodle-pencil" viewBox="0 0 100 100">
+      <path d="M 20,80 L 75,25 L 85,35 L 30,90 Z" fill="#ffd000" stroke="#000" stroke-width="3"/>
+      <path d="M 20,80 L 10,90 L 30,90 Z" fill="#fed7aa" stroke="#000" stroke-width="2.5"/>
+      <polygon points="10,90 14,86 16,88" fill="#000"/>
+      <path d="M 75,25 L 82,18 L 92,28 L 85,35 Z" fill="#ff2a85" stroke="#000" stroke-width="2.5"/>
+    </svg>
+
+    <!-- Ruler Doodle -->
+    <svg class="doodle-ruler" viewBox="0 0 120 50">
+      <rect x="5" y="8" width="110" height="34" rx="4" fill="#00c7f2" stroke="#000" stroke-width="3"/>
+      <line x1="20" y1="8" x2="20" y2="24" stroke="#000" stroke-width="2.5"/>
+      <line x1="35" y1="8" x2="35" y2="18" stroke="#000" stroke-width="2"/>
+      <line x1="50" y1="8" x2="50" y2="24" stroke="#000" stroke-width="2.5"/>
+      <line x1="65" y1="8" x2="65" y2="18" stroke="#000" stroke-width="2"/>
+      <line x1="80" y1="8" x2="80" y2="24" stroke="#000" stroke-width="2.5"/>
+      <line x1="95" y1="8" x2="95" y2="18" stroke="#000" stroke-width="2"/>
+    </svg>
+
+    <!-- Thumbtack Doodle -->
+    <svg class="doodle-thumbtack" viewBox="0 0 80 80">
+      <ellipse cx="40" cy="25" rx="22" ry="10" fill="#ffd000" stroke="#000" stroke-width="3"/>
+      <path d="M 32,25 L 34,45 L 25,48 L 25,54 L 55,54 L 55,48 L 46,45 L 48,25 Z" fill="#793df8" stroke="#000" stroke-width="3"/>
+      <line x1="40" y1="54" x2="40" y2="74" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Star Doodles -->
+    <svg class="doodle-star-1" viewBox="0 0 50 50">
+      <polygon points="25,2 31,18 48,18 34,28 39,45 25,34 11,45 16,28 2,18 19,18" fill="#ffd000" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+
+    <svg class="doodle-star-2" viewBox="0 0 50 50">
+      <polygon points="25,2 31,18 48,18 34,28 39,45 25,34 11,45 16,28 2,18 19,18" fill="#00c7f2" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="login-container">
+
+    <!-- HAND-DRAWN RIBBON BANNER (LIKE "QUICK, DRAW!" PHOTO) -->
+    <div style="text-align: center; margin-bottom: 20px;">
+      <div class="quickdraw-banner">
+        <div class="ribbon-tail-left"></div>
+        <div class="ribbon-content">
+          <span>SCHOOLPOINT!</span>
+        </div>
+        <div class="ribbon-tail-right"></div>
+      </div>
+      <p style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: #000000; margin-top: -6px;">
+        ✏️ 4th Grader Point Tracker &amp; Snack Pass
+      </p>
+    </div>
+
+    <!-- 2D DOODLE LOGIN BOX -->
+    <div class="login-box-2d">
+      <div class="doodle-tape"></div>
+
+      <!-- ONLY TEACHER AND STUDENT OPTION -->
+      <div class="role-toggle-group-2d">
+        <button type="button" class="role-toggle-btn-2d active" id="btnRoleTeacher" onclick="selectRole('teacher')">
+          <span>👩‍🏫 Teacher</span>
+        </button>
+        <button type="button" class="role-toggle-btn-2d" id="btnRoleStudent" onclick="selectRole('student')">
+          <span>🎓 Student</span>
+        </button>
+      </div>
+
+      <!-- PLAIN NAME AND PASSWORD (NO EXTRA INFO) -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div class="field-group">
+          <label class="field-label" for="userNameInput">Name</label>
+          <input type="text" id="userNameInput" class="field-input-2d" placeholder="Enter your name" required autocomplete="username">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="userPasswordInput">Password</label>
+          <input type="password" id="userPasswordInput" class="field-input-2d" placeholder="Enter your password" required autocomplete="current-password">
+        </div>
+
+        <!-- SCHOOL STAFF KEY (SHOWN WHEN REGISTERING A NEW TEACHER TO PREVENT STUDENTS IMPERSONATING TEACHERS) -->
+        <div class="field-group" id="staffKeyGroup" style="display: none;">
+          <label class="field-label" for="staffKeyInput">
+            🔒 School Faculty Key <span style="font-size: 0.82rem; font-weight: 700; color: #be185d;">(Required to register new teachers)</span>
+          </label>
+          <input type="password" id="staffKeyInput" class="field-input-2d" placeholder="Enter School Staff Key (STAFF2026)">
+          <div style="font-size: 0.82rem; color: #444; margin-top: 4px;">
+            ★ Security Guard: Prevents students from creating unauthorized teacher accounts. Default school key: <code>STAFF2026</code>
+          </div>
+        </div>
+
+        <!-- DOODLE BUTTON WITH IMPERFECT PENCIL CIRCLING ANIMATION ON HOVER -->
+        <button type="submit" id="submitBtn" class="doodle-btn btn-yellow btn-block" style="margin-top: 14px; position: relative;">
+          <span id="submitBtnText">Sign In as Teacher &rarr;</span>
+
+          <!-- IMPERFECT HAND-DRAWN PENCIL CIRCLE SVG OVERLAY -->
+          <svg class="pencil-sketch-circle" viewBox="0 0 200 70" preserveAspectRatio="none">
+            <path d="M 20,35 C 18,12 55,6 100,7 C 145,8 185,12 188,35 C 190,56 155,62 100,61 C 45,60 12,54 14,32 C 16,14 58,8 105,10 C 150,12 188,18 185,38 C 180,58 140,64 95,63 C 40,61 22,48 22,34" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastPopup" class="toast-2d" style="display: none; position: fixed; bottom: 24px;"></div>
+
+  <script src="login.js"></script>
+</body>
+</html>

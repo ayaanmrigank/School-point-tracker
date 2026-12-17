@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal - SchoolPoint (2D Doodle)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Schoolbell&family=Kalam:wght@700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- TOP COLORFUL HAND-DRAWN STRIPES -->
+  <div class="doodle-stripes-banner"></div>
+
+  <!-- TOP APP NAVIGATION (2D DOODLE STYLE) -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand" onclick="teacherApp.showAllClasses()">
+        <div class="brand-icon">✏️</div>
+        <div>
+          <span class="brand-name">SCHOOLPOINT</span>
+          <span style="display: block; font-size: 0.82rem; font-weight: 800; color: #555; text-transform: uppercase;">
+            ★ Teacher Portal ★
+          </span>
+        </div>
+      </div>
+
+      <div class="header-actions" id="headerActions">
+        <div class="user-badge-header">
+          <span>👩‍🏫</span>
+          <span id="teacherNavName">Teacher</span>
+        </div>
+        <button class="doodle-btn btn-yellow" style="padding: 6px 16px; font-size: 1rem;" onclick="teacherApp.logout()">
+          <span>Sign Out</span>
+          <svg class="pencil-sketch-circle" viewBox="0 0 120 50" preserveAspectRatio="none"><path d="M 10,25 C 10,8 35,5 60,5 C 85,5 110,8 110,25 C 110,42 85,45 60,45 C 35,45 10,42 10,25 Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- MAIN TEACHER CONTENT -->
+  <main class="main-content">
+    <div class="dashboard-container">
+
+      <!-- Top Header Card with Hand-drawn Doodle Tape -->
+      <div class="dashboard-header-card">
+        <div class="doodle-tape"></div>
+        <div class="dash-welcome">
+          <span class="doodle-pill pill-purple">👩‍🏫 Teacher Workspace</span>
+          <h2 id="teacherDisplayName">Welcome, Teacher</h2>
+          <p class="subtitle">Organize classes into Grades 6, 7 &amp; 8, share unique medium-long codes, and manage student points!</p>
+        </div>
+        <div class="dash-actions">
+          <button class="doodle-btn btn-pink" onclick="teacherApp.openCreateClassModal()">
+            <span>+ Create New Class</span>
+            <svg class="pencil-sketch-circle" viewBox="0 0 200 70" preserveAspectRatio="none">
+              <path d="M 20,35 C 18,12 55,6 100,7 C 145,8 185,12 188,35 C 190,56 155,62 100,61 C 45,60 12,54 14,32 C 16,14 58,8 105,10 C 150,12 188,18 185,38 C 180,58 140,64 95,63 C 40,61 22,48 22,34" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grade Tabs (6, 7, 8) Hand-drawn -->
+      <div class="grade-tabs-bar" id="gradeTabsBar">
+        <div class="grade-tabs-2d">
+          <button class="grade-tab-2d active" data-grade="all" onclick="teacherApp.filterGrade('all')">
+            All Classes (<span id="countAllClasses">0</span>)
+          </button>
+          <button class="grade-tab-2d" data-grade="6" onclick="teacherApp.filterGrade('6')">
+            Grade 6 (<span id="countGrade6">0</span>)
+          </button>
+          <button class="grade-tab-2d" data-grade="7" onclick="teacherApp.filterGrade('7')">
+            Grade 7 (<span id="countGrade7">0</span>)
+          </button>
+          <button class="grade-tab-2d" data-grade="8" onclick="teacherApp.filterGrade('8')">
+            Grade 8 (<span id="countGrade8">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Class Cards Grid -->
+      <div id="teacherClassesGrid" class="classes-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Active Class Roster Panel (Shown when a class is opened) -->
+      <div id="teacherRosterSection" class="roster-section" style="display: none;">
+        <div class="roster-header-2d">
+          <div>
+            <button class="btn-back-2d" onclick="teacherApp.backToClassesGrid()">
+              &larr; Back to All Classes
+            </button>
+            <div style="display: flex; align-items: center; gap: 12px; margin-top: 6px;">
+              <span class="grade-badge" id="rosterGradeBadge">Grade 7</span>
+              <h2 id="rosterClassName" style="font-family: var(--font-heading); font-size: 2rem; font-weight: 900;">
+                Period 2 - Life Science
+              </h2>
+            </div>
+          </div>
+
+          <!-- MEDIUM-LONG CLASS CODE BOX WITH REGENERATE CODE BUTTON -->
+          <div class="code-share-box-2d">
+            <div style="font-size: 0.85rem; font-weight: 900; text-transform: uppercase; color: #000; margin-bottom: 4px;">
+              🔑 STUDENT JOIN CODE (MEDIUM-LONG)
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="code-val-2d" id="rosterClassCode">G7-SCI-94820-K</span>
+              <button class="doodle-btn btn-yellow" style="padding: 6px 14px; font-size: 0.95rem;" onclick="teacherApp.copyCurrentClassCode()" title="Copy Code">
+                <span>📋 Copy</span>
+                <svg class="pencil-sketch-circle" viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M 10,25 C 10,8 30,5 50,5 C 70,5 90,8 90,25 C 90,42 70,45 50,45 C 30,45 10,42 10,25 Z"/></svg>
+              </button>
+              <button class="doodle-btn btn-cyan" style="padding: 6px 14px; font-size: 0.95rem;" onclick="teacherApp.regenerateCurrentClassCode()" title="Generate a different unique code">
+                <span>🔄 Refresh Code</span>
+                <svg class="pencil-sketch-circle" viewBox="0 0 140 50" preserveAspectRatio="none"><path d="M 10,25 C 10,8 40,5 70,5 C 100,5 130,8 130,25 C 130,42 100,45 70,45 C 40,45 10,42 10,25 Z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <button class="doodle-btn btn-pink" onclick="teacherApp.openWholeClassRewardModal()">
+              <span>🎉 Award Whole Class Tokens</span>
+              <svg class="pencil-sketch-circle" viewBox="0 0 260 60" preserveAspectRatio="none"><path d="M 10,30 C 10,8 65,5 130,5 C 195,5 250,8 250,30 C 250,52 195,55 130,55 C 65,55 10,52 10,30 Z"/></svg>
+            </button>
+            <button class="doodle-btn btn-purple" onclick="teacherApp.openAddStudentModal()">
+              <span>+ Add Student</span>
+              <svg class="pencil-sketch-circle" viewBox="0 0 150 60" preserveAspectRatio="none"><path d="M 10,30 C 10,8 45,5 75,5 C 105,5 140,8 140,30 C 140,52 105,55 75,55 C 45,55 10,52 10,30 Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Students Roster Card -->
+        <div class="doodle-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.6rem; font-weight: 900;">
+              ✏️ Student Roster &amp; Point Tracker
+            </h3>
+            <input type="text" id="rosterSearchInput" placeholder="Search student name..." oninput="teacherApp.searchRosterStudents(this.value)" class="field-input-2d" style="width: 250px; font-size: 1rem; padding: 8px 14px;">
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="students-table-2d">
+              <thead>
+                <tr>
+                  <th>Student &amp; Password</th>
+                  <th>Grade</th>
+                  <th>Points in Class</th>
+                  <th>Total School Points</th>
+                  <th style="min-width: 280px;">Point Controls (+ / - / Custom)</th>
+                  <th>History</th>
+                  <th style="text-align: right;">Teacher Removal</th>
+                </tr>
+              </thead>
+              <tbody id="rosterTableBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="rosterEmptyState" style="display: none; padding: 40px; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 8px;">🎒</div>
+            <h4 style="font-family: var(--font-heading); font-size: 1.5rem;">No students in this class yet!</h4>
+            <p style="color: #666; margin-bottom: 14px;">Give students your medium-long class code or click Add Student.</p>
+            <button class="doodle-btn btn-yellow" onclick="teacherApp.openAddStudentModal()">Add Student Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL: CREATE CLASS (2D DOODLE) -->
+  <div id="createClassModal" class="modal-overlay">
+    <div class="modal-box-2d">
+      <div class="doodle-tape"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900;">Create New Class</h3>
+        <button style="background: none; border: none; font-size: 2rem; cursor: pointer;" onclick="teacherApp.closeModal('createClassModal')">&times;</button>
+      </div>
+
+      <form onsubmit="teacherApp.handleCreateClass(event)">
+        <div class="field-group">
+          <label class="field-label" for="newClassName">Class Name</label>
+          <input type="text" id="newClassName" class="field-input-2d" placeholder="e.g. Period 2 - Earth Science" required>
+        </div>
+
+        <div style="display: flex; gap: 12px;">
+          <div class="field-group" style="flex: 1;">
+            <label class="field-label" for="newClassGrade">Grade Level</label>
+            <select id="newClassGrade" class="field-input-2d" onchange="teacherApp.generateRandomCodeInput()" required>
+              <option value="6">Grade 6</option>
+              <option value="7" selected>Grade 7</option>
+              <option value="8">Grade 8</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex: 1.2;">
+            <label class="field-label" for="newClassCode">Medium-Long Code</label>
+            <div style="display: flex; gap: 6px;">
+              <input type="text" id="newClassCode" class="field-input-2d" style="font-family: monospace; font-size: 1rem; text-transform: uppercase;" maxlength="20" required>
+              <button type="button" class="doodle-btn btn-yellow" style="padding: 8px 12px; font-size: 1.1rem;" onclick="teacherApp.generateRandomCodeInput()" title="New random code">🎲</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="newClassDesc">Room or Description</label>
+          <input type="text" id="newClassDesc" class="field-input-2d" placeholder="e.g. Science Lab 204">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+          <button type="button" class="doodle-btn" onclick="teacherApp.closeModal('createClassModal')">Cancel</button>
+          <button type="submit" class="doodle-btn btn-pink">Create Class &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD STUDENT TO CLASS (2D DOODLE WITH PASSWORD) -->
+  <div id="addStudentModal" class="modal-overlay">
+    <div class="modal-box-2d">
+      <div class="doodle-tape"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900;">Add Student to Class</h3>
+        <button style="background: none; border: none; font-size: 2rem; cursor: pointer;" onclick="teacherApp.closeModal('addStudentModal')">&times;</button>
+      </div>
+
+      <form onsubmit="teacherApp.handleAddStudentToClass(event)">
+        <div class="field-group">
+          <label class="field-label" for="newStudentName">Student Full Name</label>
+          <input type="text" id="newStudentName" class="field-input-2d" placeholder="e.g. Liam Smith" required>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="newStudentPassword">Student Login Password</label>
+          <input type="text" id="newStudentPassword" class="field-input-2d" value="student123" required>
+          <span style="font-size: 0.85rem; color: #666; margin-top: 4px; display: block;">
+            Student will sign in with this password. (Default: student123)
+          </span>
+        </div>
+
+        <div style="display: flex; gap: 12px;">
+          <div class="field-group" style="flex: 1;">
+            <label class="field-label" for="newStudentGrade">Grade Level</label>
+            <select id="newStudentGrade" class="field-input-2d" required>
+              <option value="6">Grade 6</option>
+              <option value="7" selected>Grade 7</option>
+              <option value="8">Grade 8</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex: 1;">
+            <label class="field-label" for="newStudentInitialPoints">Initial Points</label>
+            <input type="number" id="newStudentInitialPoints" class="field-input-2d" value="0" min="0" max="500">
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+          <button type="button" class="doodle-btn" onclick="teacherApp.closeModal('addStudentModal')">Cancel</button>
+          <button type="submit" class="doodle-btn btn-purple">Add Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TEACHER REMOVE STUDENT (TEACHER-ONLY ACTION) -->
+  <div id="removeStudentModal" class="modal-overlay">
+    <div class="modal-box-2d">
+      <div class="doodle-tape" style="background: rgba(239, 68, 68, 0.85);"></div>
+      <h3 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900; color: #ef4444; margin-bottom: 12px;">
+        Remove Student from Class
+      </h3>
+      <input type="hidden" id="removeStudentId">
+      <input type="hidden" id="removeClassId">
+
+      <p style="font-size: 1.15rem; color: #222; margin-bottom: 14px;">
+        Are you sure you want to remove <strong id="removeStudentName">Student</strong> from <strong id="removeClassName">Class</strong>?
+      </p>
+
+      <div style="background: #fee2e2; border: 2.5px dashed #ef4444; padding: 12px 16px; border-radius: 12px; margin-bottom: 20px;">
+        <strong style="color: #b91c1c;">Teacher-Only Rule:</strong>
+        <p style="color: #7f1d1d; font-size: 1rem; margin-top: 4px;">
+          Only the teacher can remove students from a class. The student cannot leave on their own. Their points in other classes remain safe.
+        </p>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <button type="button" class="doodle-btn" onclick="teacherApp.closeModal('removeStudentModal')">Cancel</button>
+        <button type="button" class="doodle-btn btn-pink" onclick="teacherApp.confirmRemoveStudent()">
+          Yes, Remove Student
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CUSTOM POINT ADJUSTMENT -->
+  <div id="customPointsModal" class="modal-overlay">
+    <div class="modal-box-2d">
+      <div class="doodle-tape"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900;">
+          Adjust Points: <span id="customPointStudentName">Student</span>
+        </h3>
+        <button style="background: none; border: none; font-size: 2rem; cursor: pointer;" onclick="teacherApp.closeModal('customPointsModal')">&times;</button>
+      </div>
+
+      <form onsubmit="teacherApp.handleApplyCustomPoints(event)">
+        <input type="hidden" id="customPointStudentId">
+        <input type="hidden" id="customPointClassId">
+
+        <div style="background: var(--color-yellow-light); border: 2px dashed #000; padding: 10px 16px; border-radius: 10px; display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 1.1rem; font-weight: 800;">
+          <span>Current Points in Class:</span>
+          <strong id="customPointCurrentValue">0 pts</strong>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label class="field-label">Quick Presets:</label>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="doodle-btn btn-yellow" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillCustomAmount(1)">+1</button>
+            <button type="button" class="doodle-btn btn-yellow" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillCustomAmount(2)">+2</button>
+            <button type="button" class="doodle-btn btn-yellow" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillCustomAmount(5)">+5</button>
+            <button type="button" class="doodle-btn btn-yellow" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillCustomAmount(10)">+10</button>
+            <button type="button" class="doodle-btn btn-pink" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillCustomAmount(-1)">-1</button>
+            <button type="button" class="doodle-btn btn-pink" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillCustomAmount(-2)">-2</button>
+            <button type="button" class="doodle-btn btn-pink" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillCustomAmount(-5)">-5</button>
+            <button type="button" class="doodle-btn btn-pink" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillCustomAmount(-10)">-10</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="customAmountInput">Amount to Add or Deduct</label>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="btn-ctrl-2d" onclick="teacherApp.stepCustomAmount(-1)">&minus;</button>
+            <input type="number" id="customAmountInput" class="field-input-2d" style="text-align: center; font-size: 1.5rem; font-weight: 900;" value="5" step="1" required>
+            <button type="button" class="btn-ctrl-2d" onclick="teacherApp.stepCustomAmount(1)">&plus;</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="customReasonInput">Reason / Note (Optional)</label>
+          <input type="text" id="customReasonInput" class="field-input-2d" placeholder="e.g. Great participation, homework completion">
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
+            <span class="doodle-pill pill-yellow clickable" onclick="teacherApp.fillCustomReason('Great participation')">Great participation</span>
+            <span class="doodle-pill pill-yellow clickable" onclick="teacherApp.fillCustomReason('Homework completed')">Homework completed</span>
+            <span class="doodle-pill pill-yellow clickable" onclick="teacherApp.fillCustomReason('Helping classmates')">Helping classmates</span>
+            <span class="doodle-pill pill-pink clickable" onclick="teacherApp.fillCustomReason('Classroom disruption')">Disruption (- pts)</span>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+          <button type="button" class="doodle-btn" onclick="teacherApp.closeModal('customPointsModal')">Cancel</button>
+          <button type="submit" class="doodle-btn btn-purple">Confirm Points</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: POINT HISTORY -->
+  <div id="historyModal" class="modal-overlay">
+    <div class="modal-box-2d">
+      <div class="doodle-tape"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900;">
+          Point History: <span id="historyStudentName">Student</span>
+        </h3>
+        <button style="background: none; border: none; font-size: 2rem; cursor: pointer;" onclick="teacherApp.closeModal('historyModal')">&times;</button>
+      </div>
+      <div id="historyListContainer" style="max-height: 350px; overflow-y: auto;">
+        <!-- Populated by JS -->
+      </div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 18px;">
+        <button type="button" class="doodle-btn" onclick="teacherApp.closeModal('historyModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: WHOLE CLASS CUSTOM TOKEN REWARD -->
+  <div id="wholeClassRewardModal" class="modal-overlay">
+    <div class="modal-box-2d">
+      <div class="doodle-tape"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900;">
+          🎉 Award Whole Class Tokens
+        </h3>
+        <button style="background: none; border: none; font-size: 2rem; cursor: pointer;" onclick="teacherApp.closeModal('wholeClassRewardModal')">&times;</button>
+      </div>
+
+      <div style="background: var(--color-pink-light); border: 2.5px solid #000; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px;">
+        <div style="font-size: 0.9rem; font-weight: 900; text-transform: uppercase; color: #831843;">TARGET CLASS</div>
+        <div id="wholeClassTargetName" style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 900; color: #000;">
+          Period 2 - Life Science
+        </div>
+        <div id="wholeClassStudentCountNotice" style="font-size: 1rem; font-weight: 800; color: #831843; margin-top: 2px;">
+          Awarding 0 students simultaneously
+        </div>
+      </div>
+
+      <form onsubmit="teacherApp.handleApplyWholeClassReward(event)">
+        <div style="margin-bottom: 14px;">
+          <label class="field-label">Quick Token Presets:</label>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="doodle-btn btn-yellow" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillWholeClassAmount(1)">+1 Token</button>
+            <button type="button" class="doodle-btn btn-yellow" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillWholeClassAmount(2)">+2 Tokens</button>
+            <button type="button" class="doodle-btn btn-yellow" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillWholeClassAmount(5)">+5 Tokens (Recommended)</button>
+            <button type="button" class="doodle-btn btn-yellow" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillWholeClassAmount(10)">+10 Tokens</button>
+            <button type="button" class="doodle-btn btn-yellow" style="padding: 4px 12px; font-size: 1rem;" onclick="teacherApp.fillWholeClassAmount(20)">+20 Tokens</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="wholeClassAmountInput">Tokens per Student (1 to 100)</label>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="btn-ctrl-2d" onclick="teacherApp.stepWholeClassAmount(-1)">&minus;</button>
+            <input type="number" id="wholeClassAmountInput" min="1" max="100" class="field-input-2d" style="text-align: center; font-size: 1.5rem; font-weight: 900;" value="5" oninput="teacherApp.updateWholeClassSummary()" required>
+            <button type="button" class="btn-ctrl-2d" onclick="teacherApp.stepWholeClassAmount(1)">&plus;</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="wholeClassReasonInput">Classroom Achievement Reason</label>
+          <input type="text" id="wholeClassReasonInput" class="field-input-2d" placeholder="e.g. 100% homework completion, great lab focus" required>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;">
+            <span class="doodle-pill pill-yellow clickable" onclick="teacherApp.fillWholeClassReason('⭐ Outstanding Whole-Class Teamwork')">⭐ Whole-Class Teamwork</span>
+            <span class="doodle-pill pill-yellow clickable" onclick="teacherApp.fillWholeClassReason('📚 100% Class Assignment Completion')">📚 100% Assignment Completion</span>
+            <span class="doodle-pill pill-yellow clickable" onclick="teacherApp.fillWholeClassReason('🏆 Class Review Challenge Champions')">🏆 Review Challenge Win</span>
+            <span class="doodle-pill pill-yellow clickable" onclick="teacherApp.fillWholeClassReason('🧹 Excellent Lab & Classroom Cleanup')">🧹 Cleaned Up Lab Stations</span>
+            <span class="doodle-pill pill-yellow clickable" onclick="teacherApp.fillWholeClassReason('🤫 Perfect Quiet Study & Focus')">🤫 Great Quiet Study Focus</span>
+          </div>
+        </div>
+
+        <!-- Live Calculation Summary -->
+        <div id="wholeClassCalcSummary" style="background: var(--color-yellow-light); border: 2px dashed #000; padding: 10px 14px; border-radius: 10px; font-size: 1.05rem; font-weight: 800; margin: 16px 0;">
+          Calculating reward summary...
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+          <button type="button" class="doodle-btn" onclick="teacherApp.closeModal('wholeClassRewardModal')">Cancel</button>
+          <button type="submit" class="doodle-btn btn-pink" style="font-size: 1.15rem;">
+            <span>🎉 Award Whole Class Now!</span>
+            <svg class="pencil-sketch-circle" viewBox="0 0 240 60" preserveAspectRatio="none"><path d="M 10,30 C 10,8 60,5 120,5 C 180,5 230,8 230,30 C 230,52 180,55 120,55 C 60,55 10,52 10,30 Z"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RESET STUDENT PASSWORD (TEACHER CONTROL) -->
+  <div id="resetStudentPasswordModal" class="modal-overlay">
+    <div class="modal-box-2d">
+      <div class="doodle-tape"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 900;">
+          🔑 Student Password Manager
+        </h3>
+        <button style="background: none; border: none; font-size: 2rem; cursor: pointer;" onclick="teacherApp.closeModal('resetStudentPasswordModal')">&times;</button>
+      </div>
+
+      <p style="font-size: 1.05rem; color: #444; margin-bottom: 14px;">
+        Teachers can view or reset passwords for students who forget their login.
+      </p>
+
+      <form onsubmit="teacherApp.handleSaveStudentPassword(event)">
+        <input type="hidden" id="resetPasswordStudentId">
+
+        <div style="background: var(--color-cyan-light); border: 2px dashed #000; padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 1.1rem; font-weight: 800;">
+          Student: <span id="resetPasswordStudentName" style="color: #000;">Student</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="resetPasswordNewInput">New Password</label>
+          <input type="text" id="resetPasswordNewInput" class="field-input-2d" placeholder="Enter new password (e.g. student123)" required minlength="3">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+          <button type="button" class="doodle-btn" onclick="teacherApp.closeModal('resetStudentPasswordModal')">Cancel</button>
+          <button type="submit" class="doodle-btn btn-purple">Save Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="teacher.js"></script>
+</body>
+</html>

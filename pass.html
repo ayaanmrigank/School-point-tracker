@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official School Snack Pass - 2D Doodle Voucher</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Schoolbell&family=Kalam:wght@700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* Specific styles for 2D hand-drawn Pass Voucher */
+    body.pass-page-2d {
+      background-color: var(--color-cyan-light);
+      background-image: 
+        radial-gradient(#000000 1.2px, transparent 1.2px),
+        linear-gradient(to right, rgba(239, 68, 68, 0.2) 2px, transparent 2px);
+      background-size: 26px 26px, 100% 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+    }
+
+    .pass-container-2d {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* 2D Hand-drawn Pass Card */
+    .official-pass-card-2d {
+      background: #ffffff;
+      border: 4px solid #000000;
+      border-radius: var(--wobble-border-1);
+      box-shadow: 8px 8px 0px #000000;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .pass-header-2d {
+      background: var(--color-yellow);
+      border-bottom: 3.5px solid #000000;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pass-title-group-2d h2 {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .pass-status-pill-2d {
+      background: var(--color-mint);
+      border: 2.5px solid #000000;
+      padding: 4px 14px;
+      border-radius: var(--wobble-border-pill);
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 900;
+      box-shadow: var(--flat-shadow-sm);
+    }
+
+    .pass-body-2d {
+      padding: 26px;
+    }
+
+    /* Pass image with alt description */
+    .pass-image-box-2d {
+      background: var(--color-yellow-light);
+      border: 3px dashed #000000;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .pass-img {
+      max-width: 100%;
+      height: auto;
+      border: 2.5px solid #000000;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .pass-fallback-2d {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pass-meta-grid-2d {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: var(--color-paper-alt);
+      border: 2.5px solid #000000;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .meta-col-2d span {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #555;
+    }
+
+    .meta-col-2d strong {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #000;
+    }
+
+    /* RULES FOR THE PASS - PROMINENT REQUIREMENT */
+    .rules-box-2d {
+      background: var(--color-pink-light);
+      border: 3px solid #000000;
+      border-radius: var(--wobble-border-btn);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .rules-headline-2d {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #be185d;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .rule-banner-2d {
+      background: var(--color-yellow);
+      border: 2.5px solid #000000;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      box-shadow: var(--flat-shadow-sm);
+    }
+
+    .mock-barcode-2d {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      height: 44px;
+      margin-bottom: 6px;
+    }
+
+    .bar-2d {
+      background: #000000;
+      width: 3px;
+      height: 100%;
+    }
+    .bar-2d.w2 { width: 6px; }
+    .bar-2d.w3 { width: 9px; }
+
+    /* Redeemed state */
+    .official-pass-card-2d.is-redeemed .pass-status-pill-2d {
+      background: #cbd5e1;
+    }
+  </style>
+</head>
+<body class="pass-page-2d">
+
+  <!-- TOP COLORFUL HAND-DRAWN STRIPES -->
+  <div class="doodle-stripes-banner" style="position: absolute; top: 0; left: 0;"></div>
+
+  <div class="pass-container-2d">
+    <!-- Top Nav Controls -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+      <a href="index.html" class="doodle-btn btn-yellow" style="padding: 6px 16px; font-size: 1rem; text-decoration: none;">
+        <span>&larr; Return to Dashboard</span>
+        <svg class="pencil-sketch-circle" viewBox="0 0 160 50" preserveAspectRatio="none"><path d="M 10,25 C 10,8 40,5 80,5 C 120,5 150,8 150,25 C 150,42 120,45 80,45 C 40,45 10,42 10,25 Z"/></svg>
+      </a>
+
+      <button class="doodle-btn btn-cyan" style="padding: 6px 16px; font-size: 1rem;" onclick="window.print()">
+        <span>🖨️ Print Pass</span>
+        <svg class="pencil-sketch-circle" viewBox="0 0 120 50" preserveAspectRatio="none"><path d="M 10,25 C 10,8 30,5 60,5 C 90,5 110,8 110,25 C 110,42 90,45 60,45 C 30,45 10,42 10,25 Z"/></svg>
+      </button>
+    </div>
+
+    <!-- Official 2D Hand-drawn Pass Card -->
+    <div class="official-pass-card-2d" id="passCard">
+      <div class="doodle-tape"></div>
+
+      <!-- Card Header -->
+      <div class="pass-header-2d">
+        <div class="pass-title-group-2d">
+          <h2>🎟️ SCHOOL SNACK PASS</h2>
+          <span style="font-size: 0.95rem; font-weight: 800; text-transform: uppercase;">Official Cafeteria Voucher</span>
+        </div>
+        <div class="pass-status-pill-2d" id="passStatusBadge">
+          <span id="passStatusText">ACTIVE / VALID</span>
+        </div>
+      </div>
+
+      <!-- Card Body -->
+      <div class="pass-body-2d">
+
+        <!-- PASS IMAGE WITH USER-REQUIRED ALT DESCRIPTION -->
+        <div class="pass-image-box-2d">
+          <!-- 
+            REQUIRED: Image element using alt description:
+            "School Snack Pass Voucher - Can purchase snack for free under $1"
+          -->
+          <img id="passMainImg" 
+               src="snack-pass.png" 
+               alt="School Snack Pass Voucher - Can purchase snack for free under $1" 
+               class="pass-img"
+               onerror="handleImageError(this)" />
+
+          <!-- 2D Fallback container that displays the alt text cleanly before user uploads their custom image -->
+          <div id="passImgFallback" class="pass-fallback-2d">
+            <div style="font-size: 3.2rem; margin-bottom: 6px;">🍿</div>
+            <div style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 6px;">
+              School Snack Pass Voucher
+            </div>
+            <div style="background: #ffffff; border: 2.5px solid #000; padding: 6px 16px; border-radius: 8px; font-family: var(--font-heading); font-size: 1rem; font-weight: 900;">
+              Alt: School Snack Pass Voucher - Can purchase snack for free under $1
+            </div>
+          </div>
+        </div>
+
+        <!-- Student & Pass Meta Grid -->
+        <div class="pass-meta-grid-2d">
+          <div class="meta-col-2d">
+            <span>Student Name</span>
+            <strong id="passStudentName">Maya Patel</strong>
+          </div>
+          <div class="meta-col-2d">
+            <span>Grade Level</span>
+            <strong id="passStudentGrade">Grade 7</strong>
+          </div>
+          <div class="meta-col-2d">
+            <span>Issue Date</span>
+            <strong id="passIssueDate">Today</strong>
+          </div>
+          <div class="meta-col-2d">
+            <span>Points Spent</span>
+            <strong style="color: #be185d;">10 Points</strong>
+          </div>
+        </div>
+
+        <!-- OFFICIAL RULES FOR THE PASS (PROMINENT REQUIREMENT) -->
+        <div class="rules-box-2d">
+          <div class="rules-headline-2d">
+            📜 Rules for the Pass:
+          </div>
+
+          <div class="rule-banner-2d">
+            ⭐ Can purchase snack for free under $1.
+          </div>
+
+          <ul style="padding-left: 20px; font-size: 1.05rem; line-height: 1.5; color: #831843;">
+            <li>Valid for <strong>1 free snack or drink item under $1.00</strong> at the cafeteria or snack cart.</li>
+            <li>Student must present this screen to the cashier before checkout.</li>
+            <li>One-time use per pass voucher.</li>
+          </ul>
+        </div>
+
+        <!-- Barcode & Security Verification -->
+        <div style="text-align: center; border-top: 2px dashed #000; padding-top: 14px;">
+          <div class="mock-barcode-2d">
+            <div class="bar-2d w2"></div>
+            <div class="bar-2d"></div>
+            <div class="bar-2d w3"></div>
+            <div class="bar-2d"></div>
+            <div class="bar-2d w2"></div>
+            <div class="bar-2d w3"></div>
+            <div class="bar-2d"></div>
+            <div class="bar-2d w2"></div>
+            <div class="bar-2d"></div>
+            <div class="bar-2d w3"></div>
+            <div class="bar-2d w2"></div>
+            <div class="bar-2d"></div>
+            <div class="bar-2d w3"></div>
+          </div>
+          <div style="font-family: monospace; font-size: 1.15rem; font-weight: 900; letter-spacing: 0.15em;" id="passSerialCode">
+            SNP-7829-4109
+          </div>
+          <div style="font-size: 0.9rem; color: #555; margin-top: 4px;" id="liveTimestamp">
+            Live Security Time: Loading...
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Pass Actions -->
+    <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+      <button class="doodle-btn btn-pink" style="font-size: 1.25rem; width: 100%;" onclick="returnToTracker()">
+        <span>Return to Point Tracker &rarr;</span>
+        <svg class="pencil-sketch-circle" viewBox="0 0 260 60" preserveAspectRatio="none"><path d="M 10,30 C 10,8 65,5 130,5 C 195,5 250,8 250,30 C 250,52 195,55 130,55 C 65,55 10,52 10,30 Z"/></svg>
+      </button>
+
+      <button class="doodle-btn btn-yellow" style="font-size: 0.95rem; padding: 6px 14px;" id="btnToggleRedeem" onclick="toggleCashierRedeem()">
+        Cafeteria Cashier: Mark as Redeemed
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function returnToTracker() {
+      try {
+        const session = JSON.parse(sessionStorage.getItem('schoolpoint_session') || localStorage.getItem('schoolpoint_current_session') || '{}');
+        if (session.role === 'teacher') {
+          window.location.href = 'teacher.html';
+          return;
+        }
+      } catch(e) {}
+      window.location.href = 'student.html';
+    }
+
+    function handleImageError(img) {
+      img.style.display = 'none';
+      const fallback = document.getElementById('passImgFallback');
+      if (fallback) fallback.style.display = 'flex';
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const dateStr = now.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+      const el = document.getElementById('liveTimestamp');
+      if (el) {
+        el.innerText = `Live Security Time: ${dateStr} • ${timeStr}`;
+      }
+    }
+    setInterval(updateLiveClock, 1000);
+    updateLiveClock();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const passId = urlParams.get('id');
+
+    let passData = null;
+    try {
+      const savedPasses = JSON.parse(localStorage.getItem('schoolpoint_passes_v2') || localStorage.getItem('schoolpoint_passes') || '[]');
+      if (passId) {
+        passData = savedPasses.find(p => p.id === passId);
+      }
+      if (!passData && savedPasses.length > 0) {
+        passData = savedPasses[savedPasses.length - 1];
+      }
+    } catch(e) {
+      console.error(e);
+    }
+
+    if (passData) {
+      document.getElementById('passStudentName').innerText = passData.studentName || 'Student';
+      document.getElementById('passStudentGrade').innerText = passData.grade ? `Grade ${passData.grade}` : 'Middle School';
+      document.getElementById('passIssueDate').innerText = passData.date || new Date().toLocaleDateString();
+      document.getElementById('passSerialCode').innerText = passData.id || 'SNP-PASS-9901';
+
+      if (passData.redeemed) {
+        markAsRedeemedUI();
+      }
+    }
+
+    function toggleCashierRedeem() {
+      const card = document.getElementById('passCard');
+      const isRedeemed = card.classList.contains('is-redeemed');
+      
+      if (!isRedeemed) {
+        if (confirm("Cafeteria Staff: Confirm snack item is under $1.00 and mark this pass as used?")) {
+          markAsRedeemedUI();
+          updateStorageRedeemState(true);
+        }
+      } else {
+        if (confirm("Reset pass back to active?")) {
+          resetToActiveUI();
+          updateStorageRedeemState(false);
+        }
+      }
+    }
+
+    function markAsRedeemedUI() {
+      const card = document.getElementById('passCard');
+      card.classList.add('is-redeemed');
+      document.getElementById('passStatusBadge').style.background = '#cbd5e1';
+      document.getElementById('passStatusText').innerText = 'REDEEMED AT REGISTER';
+      document.getElementById('btnToggleRedeem').innerText = 'Pass Used (Click to Reset)';
+    }
+
+    function resetToActiveUI() {
+      const card = document.getElementById('passCard');
+      card.classList.remove('is-redeemed');
+      document.getElementById('passStatusBadge').style.background = '#2dd4bf';
+      document.getElementById('passStatusText').innerText = 'ACTIVE / VALID';
+      document.getElementById('btnToggleRedeem').innerText = 'Cafeteria Cashier: Mark as Redeemed';
+    }
+
+    function updateStorageRedeemState(status) {
+      try {
+        const key = localStorage.getItem('schoolpoint_passes_v2') ? 'schoolpoint_passes_v2' : 'schoolpoint_passes';
+        const savedPasses = JSON.parse(localStorage.getItem(key) || '[]');
+        const curId = passData ? passData.id : passId;
+        const target = savedPasses.find(p => p.id === curId);
+        if (target) {
+          target.redeemed = status;
+          localStorage.setItem(key, JSON.stringify(savedPasses));
+          localStorage.setItem('schoolpoint_passes', JSON.stringify(savedPasses));
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  </script>
+</body>
+</html>
